@@ -1,0 +1,19 @@
+<?php
+
+// Enable verbose error reporting locally.
+$config['system.logging']['error_level'] = 'verbose';
+
+// Disable CSS and JS aggregation locally.
+$config['system.performance']['css']['preprocess'] = FALSE;
+$config['system.performance']['js']['preprocess'] = FALSE;
+
+// Load Drupal's built-in development services (Twig debug, null cache backend).
+$settings['container_yamls'][] = DRUPAL_ROOT . '/sites/development.services.yml';
+
+// Disable render and dynamic page caching during active theme/module work.
+$settings['cache']['bins']['render'] = 'cache.backend.null';
+$settings['cache']['bins']['page'] = 'cache.backend.null';
+$settings['cache']['bins']['dynamic_page_cache'] = 'cache.backend.null';
+
+// Skip file permissions hardening locally so Docker/host edits stay smooth.
+$settings['skip_permissions_hardening'] = TRUE;
