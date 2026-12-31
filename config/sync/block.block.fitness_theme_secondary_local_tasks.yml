@@ -1,0 +1,22 @@
+uuid: 1a3c20e1-02ea-458e-9efd-8dcb100eeb4b
+langcode: en
+status: true
+dependencies:
+  theme:
+    - fitness_theme
+_core:
+  default_config_hash: o2qka7Q_RI0cctlckjSI9br-3K_wZjjq59_0Vgq3c8g
+id: fitness_theme_secondary_local_tasks
+theme: fitness_theme
+region: sidebar_first
+weight: 0
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Secondary tabs'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

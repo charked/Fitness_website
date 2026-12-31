@@ -1,0 +1,28 @@
+uuid: 703cf893-e95f-4c57-8f8d-b2bb342c7213
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - user
+  theme:
+    - fitness_theme
+_core:
+  default_config_hash: xFixX0wiR3VpkcoqJjQQUyPROllV9BdRJ8AEUHcpY7Q
+id: fitness_theme_login
+theme: fitness_theme
+region: content
+weight: 10
+provider: null
+plugin: user_login_block
+settings:
+  id: user_login_block
+  label: 'User login'
+  label_display: '0'
+  provider: user
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: "/user\r\n/user/*"

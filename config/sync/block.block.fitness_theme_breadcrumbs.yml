@@ -1,0 +1,22 @@
+uuid: 6ba71124-1829-4d81-ac88-d98e816fd7c7
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - fitness_theme
+_core:
+  default_config_hash: wYrg3zFzlz7ALa_iUH20Ohj1O7HtwWMOtFHR66dR4J8
+id: fitness_theme_breadcrumbs
+theme: fitness_theme
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,22 @@
+uuid: 517855d7-1162-47f2-9c2a-cc922a25651d
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - fitness_theme
+_core:
+  default_config_hash: A0bSgTfhz7M_3ljjCoyrdKWwh-8s_9VsLVJzb4fzE3c
+id: fitness_theme_content
+theme: fitness_theme
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

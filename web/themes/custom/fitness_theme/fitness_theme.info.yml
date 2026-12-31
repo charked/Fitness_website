@@ -1,0 +1,26 @@
+name: 'Fitness Theme'
+type: theme
+'base theme': false
+version: 1.0.0
+libraries:
+  - fitness_theme/base
+  - fitness_theme/messages
+  - core/normalize
+libraries-extend:
+  user/drupal.user:
+    - fitness_theme/user
+  core/drupal.dropbutton:
+    - fitness_theme/dropbutton
+  core/drupal.dialog:
+    - fitness_theme/dialog
+  file/drupal.file:
+    - fitness_theme/file
+  core/drupal.item-list:
+    - fitness_theme/item-list
+  core/drupal.progress:
+    - fitness_theme/progress
+  core/drupal.tablesort:
+    - fitness_theme/drupal.tablesort
+description: 'Mobile-first design system for Fitness Toolkit.'
+core_version_requirement: ^11
+generator: 'starterkit_theme:11.5.1'
