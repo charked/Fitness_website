@@ -87,3 +87,6 @@ design-system:
       css/base/global.css: {}
     layout:
       css/layout/layout.css: {}
+    component:
+      css/components/ui-primitives.css: {}
+

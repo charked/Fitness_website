@@ -1,0 +1,230 @@
+/* Buttons */
+.ft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ft-btn--primary {
+  background-color: var(--color-lime);
+  color: var(--color-text);
+}
+
+.ft-btn--primary:hover {
+  background-color: var(--color-lime-hover);
+  color: var(--color-text);
+}
+
+.ft-btn--secondary {
+  background-color: transparent;
+  border-color: var(--color-green-deep);
+  color: var(--color-green-deep);
+}
+
+.ft-btn--secondary:hover {
+  background-color: var(--color-green-deep);
+  color: var(--color-text-inverse);
+}
+
+/* Cards & Calculator Result Card */
+.ft-card {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.ft-result-card {
+  background-color: var(--color-green-forest);
+  color: var(--color-text-inverse);
+  border-left: 4px solid var(--color-lime);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+}
+
+.ft-result-card__label {
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.ft-result-card__value {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  color: var(--color-lime);
+  line-height: 1.1;
+  margin-block: var(--space-2);
+}
+
+/* Form Inputs & Segmented Unit Toggles */
+.ft-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.ft-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-green-forest);
+}
+
+.ft-input,
+.ft-select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-card);
+  font-family: inherit;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.ft-input:focus,
+.ft-select:focus {
+  border-color: var(--color-green-deep);
+}
+
+.ft-toggle-group {
+  display: inline-flex;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1);
+  gap: var(--space-1);
+}
+
+.ft-toggle-group__btn {
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.ft-toggle-group__btn[aria-pressed="true"],
+.ft-toggle-group__btn.is-active {
+  background-color: var(--color-green-deep);
+  color: var(--color-text-inverse);
+}
+
+/* Badges */
+.ft-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background-color: var(--color-surface-muted);
+  color: var(--color-green-deep);
+}
+
+.ft-badge--accent {
+  background-color: var(--color-lime);
+  color: var(--color-text);
+}
+
+/* Alerts */
+.ft-alert {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--color-green-deep);
+  background-color: var(--color-surface-muted);
+  font-size: var(--text-sm);
+}
+
+.ft-alert--success {
+  border-left-color: var(--color-success);
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.ft-alert--warning {
+  border-left-color: var(--color-warning);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.ft-alert--error {
+  border-left-color: var(--color-error);
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+/* FAQ Accordion (Zero-JS native details/summary) */
+.ft-faq-item {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-3);
+}
+
+.ft-faq-item summary {
+  padding: var(--space-4);
+  font-weight: 600;
+  color: var(--color-green-forest);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ft-faq-item summary::after {
+  content: "+";
+  font-size: var(--text-lg);
+  color: var(--color-green-deep);
+}
+
+.ft-faq-item[open] summary::after {
+  content: "−";
+}
+
+.ft-faq-item__body {
+  padding: 0 var(--space-4) var(--space-4);
+  color: var(--color-text-muted);
+}
+
+/* CLS-Safe Ad Slot Container */
+.ft-ad-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  margin-block: var(--space-6);
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-muted);
+}
+
+.ft-ad-slot--rectangle {
+  min-height: 250px;
+}
+
+.ft-ad-slot__label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
