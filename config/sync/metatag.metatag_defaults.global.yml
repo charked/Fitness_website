@@ -8,4 +8,11 @@ id: global
 label: Global
 tags:
   canonical_url: '[current-page:url]'
+  og_site_name: '[site:name]'
+  schema_organization_name: '[site:name]'
+  schema_organization_type: Organization
+  schema_organization_url: '[site:url]'
+  schema_web_site_name: '[site:name]'
+  schema_web_site_type: WebSite
+  schema_web_site_url: '[site:url]'
   title: '[current-page:title] | [site:name]'
