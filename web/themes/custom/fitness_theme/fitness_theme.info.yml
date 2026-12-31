@@ -6,6 +6,8 @@ libraries:
   - fitness_theme/base
   - fitness_theme/messages
   - core/normalize
+  - fitness_theme/base
+  - fitness_theme/design-system
 libraries-extend:
   user/drupal.user:
     - fitness_theme/user

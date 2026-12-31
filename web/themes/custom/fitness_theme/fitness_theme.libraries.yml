@@ -79,3 +79,11 @@ user:
   css:
     component:
       css/components/user.css: {}
+
+design-system:
+  css:
+    base:
+      css/base/tokens.css: {}
+      css/base/global.css: {}
+    layout:
+      css/layout/layout.css: {}
