@@ -286,7 +286,7 @@ $databases = [];
  *   $settings['hash_salt'] = file_get_contents('/home/example/salt.txt');
  * @endcode
  */
-$settings['hash_salt'] = 'jQOdJ52vzP4U8bkitWfh4Dn6E-sjCezRIJOiMMJPx_4dv1NgPGxlCxBNs_-C5fG6NDRtKUFMQQ';
+$settings['hash_salt'] = '';
 
 /**
  * Deployment identifier.
@@ -907,16 +907,44 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 # if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
 #   include $app_root . '/' . $site_path . '/settings.local.php';
 # }
-$databases['default']['default'] = array (
-  'database' => 'fitness',
-  'username' => 'fitness',
-  'password' => 'password',
-  'prefix' => '',
-  'host' => 'mariadb',
-  'port' => 3306,
-  'isolation_level' => 'READ COMMITTED',
+
+/**
+ * Fitness Toolkit — Environment-Driven Configuration
+ */
+
+$databases['default']['default'] = [
+  'database' => getenv('DB_NAME') ?: 'fitness',
+  'username' => getenv('DB_USER') ?: 'fitness',
+  'password' => getenv('DB_PASSWORD') ?: '',
+  'host' => getenv('DB_HOST') ?: 'mariadb',
+  'port' => getenv('DB_PORT') ?: '3306',
   'driver' => 'mysql',
   'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
   'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
-);
-$settings['config_sync_directory'] = 'sites/default/files/config_iB6xgqfmsagomhLnRCycek08O0BwWl3Y8_v40wKcVPpHCl1DTYd8O7Q_vUoKt3glpucwgSrReg/sync';
+  'prefix' => '',
+  'collation' => 'utf8mb4_general_ci',
+  'init_commands' => [
+    'isolation_level' => 'SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED',
+  ],
+];
+
+
+$settings['hash_salt'] = getenv('DRUPAL_HASH_SALT') ?: '';
+
+// Keep exported config outside the webroot.
+$settings['config_sync_directory'] = '../config/sync';
+
+// Trusted hosts (add your production domain later via env or here).
+$settings['trusted_host_patterns'] = [
+  '^localhost$',
+  '^127\.0\.0\.1$',
+  '^fitness-toolkit\.local$',
+];
+
+// Avoid writing Apache .htaccess files if running Nginx.
+$settings['auto_create_htaccess'] = FALSE;
+
+// Load local development overrides if present (gitignored).
+if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
+  include $app_root . '/' . $site_path . '/settings.local.php';
+}
